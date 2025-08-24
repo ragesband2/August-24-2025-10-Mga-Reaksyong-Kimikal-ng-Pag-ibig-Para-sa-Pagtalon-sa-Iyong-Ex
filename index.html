@@ -1,0 +1,190 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Reaksyong Kimikal ng Pag-ibig: Pag-alis</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        .reaction-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+        // Reaction data
+        const reactions = [
+            {
+                id: 1,
+                title: "Pagkakalat ng Galit",
+                description: "Kalasin ang mga negatibong damdamin tulad ng pagkalat ng papel.",
+                emoji: "🔥",
+                audioText: "Pagkakalat ng Galit: Kalasin ang mga negatibong damdamin tulad ng pagkalat ng papel."
+            },
+            {
+                id: 2,
+                title: "Reaksyong Neutralisasyon",
+                description: "Balansahan ang iyong emosyon sa pamamagitan ng pagpapalit ng galit sa kalmidad.",
+                emoji: "⚖️",
+                audioText: "Reaksyong Neutralisasyon: Balansahan ang iyong emosyon sa pamamagitan ng pagpapalit ng galit sa kalmidad."
+            },
+            {
+                id: 3,
+                title: "Proseso ng Pagbabahagi",
+                description: "Bahaging-hatiin ang komplikadong emosyon sa mas simpleng, madaling pangasiwaan na bahagi.",
+                emoji: "🧪",
+                audioText: "Proseso ng Pagbabahagi: Bahaging-hatiin ang komplikadong emosyon sa mas simpleng, madaling pangasiwaan na bahagi."
+            },
+            {
+                id: 4,
+                title: "Transformasyon ng Katalista",
+                description: "Gamitin ang positibong aksyon bilang katalista para sa personal na paglago.",
+                emoji: "⚗️",
+                audioText: "Transformasyon ng Katalista: Gamitin ang positibong aksyon bilang katalista para sa personal na paglago."
+            },
+            {
+                id: 5,
+                title: "Distilasyon ng Mga Alaala",
+                description: "Hiwalayin ang mahahalagang aral mula sa nakakasakit na mga alaala.",
+                emoji: "💧",
+                audioText: "Distilasyon ng Mga Alaala: Hiwalayin ang mahahalagang aral mula sa nakakasakit na mga alaala."
+            },
+            {
+                id: 6,
+                title: "Polimerisasyon ng Sariling Pagmamahal",
+                description: "Itayo ang mas matibay na pagpapahalaga sa sarili molekula sa molekula.",
+                emoji: "🧬",
+                audioText: "Polimerisasyon ng Sariling Pagmamahal: Itayo ang mas matibay na pagpapahalaga sa sarili molekula sa molekula."
+            },
+            {
+                id: 7,
+                title: "Oksidasyon ng Negatividad",
+                description: "Papalitan ng bagong pananaw ang lumang pattern ng pag-iisip.",
+                emoji: "🌿",
+                audioText: "Oksidasyon ng Negatividad: Papalitan ng bagong pananaw ang lumang pattern ng pag-iisip."
+            },
+            {
+                id: 8,
+                title: "Sinkesis ng Bagong Simulain",
+                description: "Gumawa ng isang magandang bagay mula sa mga abo ng nakaraan.",
+                emoji: "✨",
+                audioText: "Sinkesis ng Bagong Simulain: Gumawa ng isang magandang bagay mula sa mga abo ng nakaraan."
+            },
+            {
+                id: 9,
+                title: "Pagsasala ng Toxins",
+                description: "Alisin ang mapaminsalang impluwensya at relasyon.",
+                emoji: "🧹",
+                audioText: "Pagsasala ng Toxins: Alisin ang mapaminsalang impluwensya at relasyon."
+            },
+            {
+                id: 10,
+                title: "Kristalisasyon ng Malinaw na Pananaw",
+                description: "Bumuo ng malinaw na pananaw tungkol sa iyong sarili at iyong kinabukasan.",
+                emoji: "❄️",
+                audioText: "Kristalisasyon ng Malinaw na Pananaw: Bumuo ng malinaw na pananaw tungkol sa iyong sarili at iyong kinabukasan."
+            }
+        ];
+        function App() {
+            const [isSpeaking, setIsSpeaking] = useState(false);
+            
+            const speakText = (text) => {
+                if (!("speechSynthesis" in window)) {
+                    alert("Sorry, your browser doesn't support text-to-speech.");
+                    return;
+                }
+                
+                if (isSpeaking) {
+                    window.speechSynthesis.cancel();
+                    setIsSpeaking(false);
+                    return;
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                utterance.onstart = () => setIsSpeaking(true);
+                utterance.onend = () => setIsSpeaking(false);
+                
+                window.speechSynthesis.speak(utterance);
+            };
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <header className="text-center mb-12">
+                        <h1 className="text-4xl font-bold text-pink-600 mb-2">10 Mga Reaksyong Kimikal ng Pag-ibig</h1>
+                        <p className="text-lg text-gray-600">Para sa Pagtalon sa Iyong Ex</p>
+                    </header>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                        {reactions.map((reaction) => (
+                            <ReactionCard 
+                                key={reaction.id} 
+                                reaction={reaction} 
+                                onSpeak={() => speakText(reaction.audioText)}
+                                isSpeaking={isSpeaking}
+                            />
+                        ))}
+                    </div>
+                    
+                    <SummarySection onSpeak={() => speakText("Buod: Ang mga reaksyong kimikal na ito ay nagpapahiwatig ng pagbabago ng sakit sa paglago. Bawat hakbang ay tumutulong sa iyo na lumipat mula sa pulang watawat sa iyong nakaraang relasyon patungo sa berdeng watawat sa iyong hinaharap. Tandaan, ang paggaling ay isang proseso, hindi isang kaganapan. Magtiis ka sa iyong sarili habang nagiging parte ka ng mga transformasyon na ito.")} />
+                </div>
+            );
+        }
+        function ReactionCard({ reaction, onSpeak, isSpeaking }) {
+            return (
+                <div className="reaction-card bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-xl font-semibold text-gray-800">{reaction.id}. {reaction.title}</h2>
+                        <span className="text-3xl">{reaction.emoji}</span>
+                    </div>
+                    <p className="text-gray-600 mb-4">{reaction.description}</p>
+                    <button 
+                        onClick={onSpeak}
+                        className={`w-full py-2 rounded-md flex items-center justify-center ${isSpeaking ? 'bg-red-500' : 'bg-blue-500'} text-white hover:opacity-90 transition-opacity`}
+                    >
+                        <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-play'} mr-2`}></i>
+                        {isSpeaking ? 'Itigil ang Awitin' : 'Pakinggan ang Boses na AI'}
+                    </button>
+                </div>
+            );
+        }
+        function SummarySection({ onSpeak }) {
+            return (
+                <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
+                    <h2 className="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                        <span className="mr-2">📋</span>
+                        Buod: Mula sa Pulang Watawat hanggang sa Berdeng Watawat
+                    </h2>
+                    <p className="text-gray-700 mb-4">
+                        Ang mga reaksyong kimikal na ito ay nagpapahiwatig ng pagbabago ng emosyonal na sakit sa personal na paglago. 
+                        Bawat hakbang ay nagpapahiwatig ng paglipat mula sa pagkilala sa hindi malusog na pattern (pulang watawat) sa iyong nakaraang 
+                        relasyon patungo sa pagbuo ng malulusog na ugali at pananaw (berdeng watawat) sa iyong hinaharap.
+                    </p>
+                    <button 
+                        onClick={onSpeak}
+                        className="bg-green-500 text-white py-2 px-4 rounded-md hover:bg-green-600 transition-colors"
+                    >
+                        <i className="fas fa-volume-up mr-2"></i>
+                        Pakinggan ang Buod
+                    </button>
+                </div>
+            );
+        }
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
